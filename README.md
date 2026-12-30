@@ -23,7 +23,8 @@ Hazır kart: `/q/q7Mx2Kp9`, basılı hali: `/q/q7Mx2Kp9/basim`, panel: `/panel`.
 |---|---|
 | `npm test` | Testler (veritabanı ve yerel veri gerekir) |
 | `npm run typecheck` | Tip denetimi |
-| `npm run build` | Tarayıcı dosyalarını `public/` altına, sunucuyu `server.js` dosyasına derler. Vercel bunu yayınlar |
+| `npm run build` | Tarayıcı dosyalarını `public/` altına, sunucuyu kütüphaneleriyle `dist/server.mjs` dosyasına derler |
+| `npm run build:vercel` | Derlemeden Vercel'in yayınladığı `.vercel/output` klasörünü hazırlar |
 | `npm start` | Derlemeyi 4173 portunda çalıştırır |
 | `npm run db:generate` | Şema değişikliğinden geçiş dosyası üretir |
 | `npm run db:deploy` | Vercel derlemesinin son adımı: canlı yayında veritabanını günceller, önizlemede atlar |

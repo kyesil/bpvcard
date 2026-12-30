@@ -1,14 +1,16 @@
 import { defineConfig } from 'vite'
 
-// Vercel src/server.ts'i birleştirmeden derler ve Node uzantısız içe aktarmaları açamaz. Bu yüzden sunucu tek dosyaya
-// derlenir. Vercel kökteki server.js dosyasını src/server.ts'ten önce seçer. npm start da aynı dosyayı çalıştırır.
+// Sunucu, kütüphaneleriyle birlikte tek dosyaya derlenir ve node_modules olmadan çalışır.
+// Vercel'e giden çıktıyı scripts/vercel-output.ts hazırlar, npm start da aynı dosyayı çalıştırır.
 export default defineConfig({
   publicDir: false,
+  define: { 'process.env.NODE_ENV': '"production"' },
+  // Bu ikisi kütüphanelerin kullanmadığımız isteğe bağlı ekleridir.
+  ssr: { noExternal: true, external: ['pg-native', '@react-email/render'] },
   build: {
     ssr: 'src/server.ts',
-    outDir: '.',
-    emptyOutDir: false,
+    outDir: 'dist',
     target: 'node22',
-    rollupOptions: { output: { entryFileNames: 'server.js', inlineDynamicImports: true } },
+    rolldownOptions: { output: { entryFileNames: 'server.mjs', codeSplitting: false } },
   },
 })

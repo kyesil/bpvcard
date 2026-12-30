@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { db, pool } from '../src/db'
 import { organization, user, vcard, type Vcard } from '../src/db/schema'
-import app from '../src/server'
+import { app } from '../src/server'
 import { pickLocale } from '../src/i18n'
 import { isOnDomain } from '../src/vcard/domain'
 

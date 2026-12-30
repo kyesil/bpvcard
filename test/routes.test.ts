@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { afterAll, expect, test } from 'vitest'
 import { db, pool } from '../src/db'
 import { vcard } from '../src/db/schema'
-import app from '../src/server'
+import { app } from '../src/server'
 
 afterAll(async () => { await pool.end() })
 

@@ -3,7 +3,7 @@ import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
 // Vercel'de çalışacak dosyanın kendisi. Tipi src/server.ts'ten gelir.
-const { default: app } = (await import(new URL('../server.js', import.meta.url).href)) as typeof import('../src/server')
+const { app } = (await import(new URL('../dist/server.mjs', import.meta.url).href)) as typeof import('../src/server')
 
 const port = Number(process.env.PORT ?? 4173)
 const server = new Hono()
