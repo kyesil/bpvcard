@@ -1,0 +1,12 @@
+node_modules/
+public/
+/server.js
+src/generated/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+.impeccable/questions/
+.impeccable/review/
+.impeccable/mocks/

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "buildCommand": "npm run build && npm run db:deploy",
+  "crons": [
+    {
+      "path": "/api/cron/temizlik",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}
