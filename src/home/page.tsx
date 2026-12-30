@@ -104,7 +104,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {COLORS.map((c) => (
                     <label key={c} className="grid size-11 cursor-pointer place-items-center rounded-full has-focus-visible:outline-3 has-focus-visible:outline-ink">
                       <input type="radio" name="renk" value={c} checked={color === c} onChange={() => setColor(c)} aria-label={`${t.color} ${c}`} className="peer sr-only" />
-                      <span className="size-8 rounded-full outline-offset-3 outline-ink peer-checked:outline-2" style={{ backgroundColor: c }} />
+                      <span className="size-8 rounded-full outline-offset-3 outline-ink peer-checked:outline-2 dark:ring-1 dark:ring-field" style={{ backgroundColor: c }} />
                     </label>
                   ))}
                   <label className="ml-2 flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-1 font-medium has-focus-visible:outline-3 has-focus-visible:outline-ink">
@@ -117,7 +117,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
 
             {/* Yazılanların dijital kartta görünüşü. Etkileşimsiz bir örnektir. */}
-            <div role="img" aria-label={t.previewLabel} className="mx-auto h-136 w-full max-w-88 overflow-hidden rounded-t-[2rem] border-8 border-b-0 border-ink bg-surface lg:h-190">
+            <div role="img" aria-label={t.previewLabel} className="mx-auto h-136 w-full max-w-88 overflow-hidden rounded-t-[2rem] border-8 border-b-0 border-ink bg-surface dark:border-line lg:h-190">
               <div inert aria-hidden="true" className="[&>main]:my-0 [&>main]:rounded-none"><CardPage vcard={vcard} organization={organization} locale={locale} url="https://bpv.tr" /></div>
             </div>
           </div>
@@ -133,8 +133,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div>
               <h2 className={h2}>{t.shareTitle}</h2>
               <p className="mt-4 max-w-xl text-lg text-muted">{t.shareText}</p>
-              <figure aria-label={t.shareLabel} className="mt-8 max-w-md rounded-2xl rounded-tr-sm bg-[#d9f2e3] p-2">
-                <div className="flex overflow-hidden rounded-xl bg-[#c5e6d2]">
+              <figure aria-label={t.shareLabel} className="mt-8 max-w-md rounded-2xl rounded-tr-sm bg-bubble p-2">
+                <div className="flex overflow-hidden rounded-xl bg-bubble-inner">
                   <span aria-hidden="true" className="grid w-24 shrink-0 place-items-center text-3xl font-bold transition-colors duration-300" style={{ backgroundColor: color, color: ink }}>{initials}</span>
                   <div className="min-w-0 px-4 py-3 leading-snug">
                     <p className="font-semibold wrap-anywhere">{person.name} - {person.company}</p>
@@ -142,7 +142,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <p className="mt-1 text-sm">bpv.tr</p>
                   </div>
                 </div>
-                <figcaption className="px-2 pt-2 pb-1">{t.message}<br /><span className="font-medium text-[#0b57a4] underline">{LINK}</span></figcaption>
+                <figcaption className="px-2 pt-2 pb-1">{t.message}<br /><span className="font-medium text-link underline">{LINK}</span></figcaption>
               </figure>
             </div>
 
@@ -151,7 +151,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="mt-4 max-w-xl text-lg text-muted">{t.saveText}</p>
               <figure aria-label={t.contactLabel} className="mt-8 max-w-md rounded-2xl bg-workspace p-6">
                 <div className="flex items-center gap-4">
-                  <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-full bg-ink text-2xl font-semibold text-white">{initials}</span>
+                  <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-full bg-action text-2xl font-semibold text-on-action">{initials}</span>
                   <div className="min-w-0 leading-snug">
                     <p className="text-xl font-semibold wrap-anywhere">{person.name}</p>
                     <p className="text-muted wrap-anywhere">{person.title}, {person.company}</p>

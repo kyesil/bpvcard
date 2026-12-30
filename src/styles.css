@@ -2,7 +2,7 @@
 @import '@fontsource-variable/source-sans-3';
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --workspace: #f4f7f8;
   --surface: #ffffff;
   --ink: #102f38;
@@ -16,6 +16,31 @@
   --danger: #b42318;
   --hover: #eaf0f2;
   --sidebar: #102f38;
+  --bubble: #d9f2e3;
+  --bubble-inner: #c5e6d2;
+  --link: #0b57a4;
+}
+
+/* Cihazın karanlık ayarını izler. Marka laciverti zemine, yazı rengi düğmelere geçer. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --workspace: #0a1a20;
+    --surface: #12272f;
+    --ink: #e8eff1;
+    --muted: #a3b5bb;
+    --line: #29434c;
+    --field: #708991;
+    --action: #e8eff1;
+    --on-action: #102f38;
+    --success: #74d3a4;
+    --warning: #f2b65c;
+    --danger: #ff9a90;
+    --hover: #1d3842;
+    --sidebar: #12272f;
+    --bubble: #17493c;
+    --bubble-inner: #0f382e;
+    --link: #8cc8ff;
+  }
 }
 
 @theme inline {
@@ -36,6 +61,9 @@
   --color-danger: var(--danger);
   --color-hover: var(--hover);
   --color-sidebar: var(--sidebar);
+  --color-bubble: var(--bubble);
+  --color-bubble-inner: var(--bubble-inner);
+  --color-link: var(--link);
   /* shadcn/ui bileşenlerinin beklediği adlar */
   --color-background: var(--workspace);
   --color-foreground: var(--ink);

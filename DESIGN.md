@@ -22,7 +22,7 @@ rounded:
 
 # Design
 
-Tokens live in `src/styles.css`. Light theme on every device (client decision).
+Tokens live in `src/styles.css`. Light and dark follow the device setting (client decision). There is no switch.
 
 ## World
 A printed identity manual: cool near-white sheets, navy ink, hairline divisions, hierarchy by size and weight. No gradients, glass or decorative shadows.
@@ -31,6 +31,9 @@ A printed identity manual: cool near-white sheets, navy ink, hairline divisions,
 - Orange is for the logo mark, text selection and the caret. Never behind white text (fails AA).
 - On a card page the only large colour is the organisation's own. `inkOn()` in `src/lib/color.ts` picks the text colour and guarantees 4.5:1.
 - Success, warning and danger appear only as status, always with an icon or words.
+
+- Dark: same navy family, deep navy sheets and near-white ink. Filled buttons invert (light fill, navy text). Printed cards, QR codes and logo plates stay white, a printed object does not change with the screen.
+- Never pair `text-white` with a token background: use `on-action` or `surface`, both flip.
 
 ## Type
 Source Sans 3, self-hosted. 30 px page titles and names (24 px over 28 characters), 18 px values, 16 px body, 14 px labels. Names and addresses wrap, they are never truncated. Emails break before `@`.
